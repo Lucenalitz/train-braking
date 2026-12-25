@@ -1,0 +1,20 @@
+:root { --ink: #15233b; --bg: #eef1f4; --panel: #fff; --red: #c8372d; --amber: #e9a100; --blue: #2f6690; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.5 Barlow, system-ui, sans-serif; }
+main { max-width: 62rem; margin: auto; padding: 1.5rem 1rem; }
+h1 { font-size: 2.25rem; line-height: 1.1; margin: 0; }
+button { font: inherit; font-weight: 600; margin: 0 .5rem .5rem 0; padding: .4rem .9rem;
+  border: 2px solid var(--ink); border-radius: 4px; background: var(--panel); color: var(--ink); cursor: pointer; }
+button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
+.layout { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 2rem; margin-top: 1rem; }
+label { display: block; font-weight: 600; margin-bottom: .6rem; }
+input { display: block; width: 100%; font: inherit; padding: .35rem; }
+small[data-error] { color: var(--red); }
+dl { display: flex; flex-wrap: wrap; gap: 2rem; margin: 0 0 1rem; }
+dd { margin: 0; font-size: 2rem; font-weight: 700; }
+#track { display: flex; height: 1.2rem; border-bottom: 6px double var(--ink); }
+#reaction { background: var(--amber); }
+#braking { background: var(--blue); flex: 1; }
+#warning { border-left: 6px solid var(--red); background: var(--panel); padding: .75rem; }
+.chart { position: relative; height: 20rem; background: var(--panel); padding: .5rem; }
+@media (max-width: 45rem) { .layout { grid-template-columns: 1fr; } }

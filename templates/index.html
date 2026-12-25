@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quanto um trem leva para parar?</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+</head>
+<body>
+<main>
+  <h1>Quanto um trem leva para parar?</h1>
+  <p>Escolha um cenário ou mude os valores e veja o caminho até a parada.</p>
+  <div id="scenarios" class="scenarios"></div>
+  <div class="layout">
+    <form id="form" novalidate>
+      {% set fields = [
+        ("speed_kmh", "Velocidade inicial (km/h)", 1),
+        ("mass_t", "Massa total, com carga (t)", 1),
+        ("brake_force_kn", "Força total de frenagem (kN)", 0.1),
+        ("grade_permille", "Inclinação (‰): + subida, − descida", 1),
+        ("mu", "Aderência μ: seco 0,15; molhado 0,08", 0.01),
+        ("response_time_s", "Tempo de resposta do freio (s)", 0.5)] %}
+      {% for name, label, step in fields %}
+      <label>{{ label }}
+        <input type="number" name="{{ name }}" step="{{ step }}"
+               min="{{ limits[name][0] }}" max="{{ limits[name][1] }}">
+        <small data-error="{{ name }}"></small>
+      </label>
+      {% endfor %}
+      <p id="per-tonne"></p>
+    </form>
+    <section aria-live="polite">
+      <p id="warning" role="alert" hidden></p>
+      <dl>
+        <div><dt>Distância de parada</dt><dd id="distance"></dd></div>
+        <div><dt>Tempo até parar</dt><dd id="time"></dd></div>
+        <div><dt>Desaceleração líquida</dt><dd id="decel"></dd></div>
+      </dl>
+      <div id="track" aria-hidden="true"><span id="reaction"></span><span id="braking"></span></div>
+      <p id="compare"></p>
+      <div class="chart"><canvas id="chart" aria-label="Velocidade ao longo da distância"></canvas></div>
+    </section>
+  </div>
+  <h2>Por que trens precisam de tanta distância?</h2>
+  <p>Rodas de aço sobre trilhos de aço têm pouco atrito, muito menos que pneus no asfalto.
+     Isso limita a força que se pode usar sem as rodas travarem e deslizarem. Além disso,
+     o freio demora um instante para agir, e nesse tempo o trem segue na mesma velocidade.
+     Dobrar a velocidade quase quadruplica a distância de frenagem.</p>
+  <p><small>Simulador educativo. Não use para decisões operacionais ou de segurança.</small></p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
