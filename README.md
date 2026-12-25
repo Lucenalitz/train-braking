@@ -1,74 +1,109 @@
-# Simulador de frenagem de trem
+# Train Braking Simulator
 
-Mostra, para quem não é da ferrovia, por que um trem precisa de tanta distância para parar.
+An educational simulator that demonstrates why trains require such long distances to come to a complete stop. By adjusting different physical parameters, users can explore how speed, mass, braking force, track inclination, and wheel–rail adhesion affect braking performance.
 
-## Como rodar (Python 3.11+)
+## Preview
+
+![Train Braking Simulator](./docs/images/train-braking.png)
+
+## Features
+
+- **Interactive simulation:** Adjust physical parameters and calculate stopping distance and time.
+- **Train animation:** Visualize the braking process through an animated representation of a train.
+- **Data visualization:** Analyze velocity changes throughout the braking process using interactive charts.
+- **Scenario presets:** Explore predefined situations and compare different braking conditions.
+- **Physical modeling:** Account for braking response time, wheel–rail adhesion limits, and track inclination.
+- **Input validation:** Validate simulation parameters and provide feedback for invalid values.
+
+## Simulation Parameters
+
+| Parameter | Unit | Supported Range |
+|---|---|---|
+| Initial speed | km/h | 10–200 |
+| Total mass | tonnes | 50–2,000 |
+| Total braking force | kN | 10–3,000 |
+| Track inclination | ‰ | -60–60 |
+| Adhesion coefficient | — | 0.03–0.4 |
+| Braking response time | seconds | 0–10 |
+
+The simulator uses illustrative adhesion coefficients of 0.15 for dry rails and 0.08 for wet rails.
+
+## Technologies
+
+| Technology | Purpose |
+|---|---|
+| Python | Simulation logic and backend |
+| Flask | Web application and API |
+| HTML5 | Application structure |
+| CSS3 | Interface styling |
+| JavaScript | Interactive features and animations |
+| Chart.js | Data visualization |
+| Pytest | Automated testing |
+
+## Getting Started
+
+### Requirements
+
+- Python 3.11 or later
+- pip
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/Lucenalitz/train-braking.git
+   cd train-braking
+   ```
+
+2. Create a virtual environment:
+
+   ```bash
+   python -m venv .venv
+   ```
+
+3. Activate the environment:
+
+   **Windows:**
+   ```bash
+   .venv\Scripts\activate
+   ```
+
+   **Linux / macOS:**
+   ```bash
+   source .venv/bin/activate
+   ```
+
+4. Install the dependencies:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+### Running the Application
+
+Start the Flask development server:
 
 ```bash
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-python app.py      # http://127.0.0.1:5000
+python app.py
+```
+
+Open the application in your browser:
+
+```text
+http://127.0.0.1:5000
+```
+
+### Running Tests
+
+Execute the automated tests with:
+
+```bash
 python -m pytest
 ```
 
-A interface carrega Chart.js e a fonte de CDNs, portanto precisa de internet.
+## Educational Purpose
 
-## Entradas
+This project demonstrates the physical principles behind railway braking, particularly the relationship between velocity, deceleration, adhesion, and stopping distance.
 
-| Entrada | Unidade | Faixa |
-|---|---|---|
-| Velocidade inicial | km/h | 10 a 200 |
-| Massa total | t | 50 a 2000 |
-| Força total de frenagem | kN | 10 a 3000 |
-| Inclinação (+ subida, − descida) | ‰ | −60 a 60 |
-| Aderência μ | — | 0,03 a 0,4 |
-| Tempo de resposta (padrão 2) | s | 0 a 10 |
-
-Valores de μ usados (ilustrativos e didáticos): **0,15** via seca, **0,08** via molhada.
-
-A força é **total** (kN), e não por tonelada: com força em kN/t, a massa se cancela em
-$F/(M\rho)$ e não muda o resultado. A interface mostra o equivalente em kN/t.
-
-## Fórmulas
-
-1. Tempo de resposta (o trem mantém $v_0$):
-$$d_r = v_0 \, t_r$$
-2. Desaceleração de freio, com $\rho = 1{,}08$ e $g = 9{,}81\ \text{m/s}^2$ ($F$ em kN, $M$ em t):
-$$a_{freio} = \min\left(\frac{F_{freio}}{M\rho},\ \frac{\mu g}{\rho}\right)$$
-3. Correção de rampa, com $i$ em ‰, **positivo para descida** (é o oposto do sinal digitado na interface; o código faz a inversão):
-$$a_{liq} = a_{freio} - g\,\frac{i}{1000}$$
-4. Distância de frenagem, se $a_{liq} > 0$ (senão o trem não para):
-$$d_f = \frac{v_0^2}{2\,a_{liq}}$$
-5. Totais:
-$$d = d_r + d_f \qquad t = t_r + \frac{v_0}{a_{liq}}$$
-
-Sobre o limite de aderência: dividir $\mu g$ por $\rho$ é uma escolha conservadora. Em rigor,
-a inércia de rotação é absorvida pelo freio antes do contato roda-trilho, e o limite seria
-próximo de $\mu g$.
-
-## Exemplo conferível
-
-160 km/h, 200 t, 194,4 kN, sem rampa, via seca, $t_r = 2$ s.
-
-1. $v_0 = 160 / 3{,}6 = 44{,}444$ m/s
-2. $d_r = 44{,}444 \times 2 = 88{,}89$ m
-3. $F/(M\rho) = 194{,}4 / (200 \times 1{,}08) = 194{,}4 / 216 = 0{,}9$ m/s²
-4. Limite: $0{,}15 \times 9{,}81 / 1{,}08 = 1{,}3625$ m/s², logo $a_{freio} = 0{,}9$
-5. Sem rampa: $a_{liq} = 0{,}9$ m/s²
-6. $v_0^2 = 1975{,}31$ e $d_f = 1975{,}31 / 1{,}8 = 1097{,}39$ m
-7. $d = 88{,}89 + 1097{,}39 = \mathbf{1186{,}28}$ **m**
-8. $t = 2 + 44{,}444 / 0{,}9 = 51{,}38$ s
-
-Com descida de 10 ‰: $a_{liq} = 0{,}9 - 0{,}0981 = 0{,}8019$ m/s²,
-$d_f = 1975{,}31 / 1{,}6038 = 1231{,}64$ m e $d = 1320{,}53$ m.
-
-## Simplificações
-
-Não são modelados: frenagem pneumática em composição longa, distribuição de força entre
-vagões, perfil de rampa variável, curvas, resistência ao rolamento e frenagem regenerativa.
-Também não há rampa de subida da pressão de freio: após $t_r$, a força total age de uma vez.
-Durante $t_r$, a rampa da via é ignorada (a velocidade fica constante).
-
-## Aviso
-
-Este simulador é **educativo**. Não serve para decisões operacionais ou de segurança ferroviária.
+**Disclaimer:** This simulator is intended exclusively for educational and demonstrative purposes. Its calculations should not be used for real railway operations or safety-critical decisions.
