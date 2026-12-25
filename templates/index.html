@@ -32,6 +32,20 @@
     </form>
     <section aria-live="polite">
       <p id="warning" role="alert" hidden></p>
+      <div id="stage">
+        <button type="button" id="play">Ver o trem frear</button>
+        <div class="rail">
+          <svg id="train" viewBox="0 0 120 40" aria-hidden="true">
+            <path class="body" d="M2 6H94Q112 8 118 24V32H2Z"/>
+            <path class="glass" d="M8 11h16v9H8zM30 11h16v9H30zM52 11h16v9H52zM74 11h16v9H74zM97 12q10 2 14 10H97z"/>
+            <path class="stripe" d="M2 24H117v4H2z"/>
+            <g class="wheels"><circle cx="16" cy="34" r="5"/><circle cx="32" cy="34" r="5"/><circle cx="86" cy="34" r="5"/><circle cx="102" cy="34" r="5"/></g>
+          </svg>
+        </div>
+        <div class="scale"><span>0 m</span><span id="end"></span></div>
+        <p id="status"></p>
+        <small>Animação 5× mais rápida que o real. O tamanho do trem não está em escala.</small>
+      </div>
       <dl>
         <div><dt>Distância de parada</dt><dd id="distance"></dd></div>
         <div><dt>Tempo até parar</dt><dd id="time"></dd></div>
@@ -50,6 +64,7 @@
   <p><small>Simulador educativo. Não use para decisões operacionais ou de segurança.</small></p>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='animation.js') }}"></script>
 <script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
 </html>

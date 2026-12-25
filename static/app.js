@@ -40,6 +40,7 @@ function showFailure(message) {
   $("track").hidden = true;
   chart?.destroy();
   chart = null;
+  Animation.clear();
 }
 
 function render(input, r) {
@@ -59,6 +60,7 @@ function render(input, r) {
     : "O gráfico mostra os primeiros 2 km de frenagem.";
   if (r.stops) $("reaction").style.width = `${100 * r.reaction_distance / r.total_distance}%`;
   draw(r);
+  Animation.load(input, r);
 }
 
 function draw(r) {

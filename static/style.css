@@ -17,4 +17,14 @@ dd { margin: 0; font-size: 2rem; font-weight: 700; }
 #braking { background: var(--blue); flex: 1; }
 #warning { border-left: 6px solid var(--red); background: var(--panel); padding: .75rem; }
 .chart { position: relative; height: 20rem; background: var(--panel); padding: .5rem; }
+#stage { --train: 7.5rem; margin-bottom: 1rem; }
+.rail { position: relative; height: 3rem; border-bottom: 6px double var(--ink); }
+#train { position: absolute; bottom: 0; width: var(--train); }
+#train .body { fill: var(--ink); }
+#train .glass { fill: var(--bg); }
+#train .stripe { fill: var(--amber); }
+#train .wheels { fill: #555; }
+#train.braking .wheels { fill: var(--red); }
+.scale { display: flex; justify-content: space-between; margin-top: .25rem; }
+#status { font-weight: 600; margin: .25rem 0; }
 @media (max-width: 45rem) { .layout { grid-template-columns: 1fr; } }
